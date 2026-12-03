@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const steps = [
+  {
+    name: 'ステップ1：検針票を3つに分解する',
+    text: '直近の検針票で、基本料金・従量料金・設備料金の3区分と使用量（m3）を確認します。2025年4月施行の三部料金制により、この3区分と算定根拠の表示が求められています。設備料金がない場合も「0円／該当なし」の表示があるはずです。',
+    link: '/articles/kenshinhyo-yomikata/',
+    linkLabel: '検針票の読み方',
+  },
+  {
+    name: 'ステップ2：従量単価を出す',
+    text: '従量単価＝従量料金÷使用量（m3）で、1m3あたりの単価を計算します。数か月分を並べ、単価が途中で変わっていないかも確認します。',
+    link: '/articles/tekisei-kakaku-keisan/',
+    linkLabel: '適正価格の目安を自分で計算する手順',
+  },
+  {
+    name: 'ステップ3：公表料金と比べる',
+    text: '石油情報センターが公表する一般小売価格（都道府県別・使用量区分別）を物差しに、単位と区分をそろえて自分の単価と比べます。差がある場合は、基本料金・従量単価・設備料金のどれが差を作っているかを分解します。',
+    link: '/articles/chiiki-kokai-ryokin/',
+    linkLabel: '地域別の公表料金の調べ方と、自分の料金との比べ方',
+  },
+  {
+    name: 'ステップ4：契約形態を確認する',
+    text: '設備料金が載っている場合や変更を考える場合は、無償貸与契約・貸付配管の有無と、設備・配管の所有者、解約時の精算条件を契約書で確認します。賃貸住宅では見直しできる範囲が異なるため、立場の確認もここで行います。',
+    link: '/articles/musho-taio-keiyaku/',
+    linkLabel: '無償貸与契約とは何か',
+  },
+  {
+    name: 'ステップ5：年間の影響額で判断する',
+    text: '単価差×月の平均使用量×12か月で年間の影響額を出し、事業者変更にかかる精算費用など一時費用と比べて判断します。差が小さい場合は、値上げ通知などの節目ごとに台帳を見直す運用に切り替えます。',
+    link: '/articles/gas-kaisha-kaekata/',
+    linkLabel: 'ガス会社を変える手順',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'プロパンガス料金の確認手順（5ステップ）',
+    description:
+      '検針票の3区分への分解、従量単価の計算、公表料金との比較、契約形態の確認、年間影響額での判断までを順番に進める手順。',
+    inLanguage: 'ja',
+    step: steps.map((s, i) => ({
+      '@type': 'HowToStep',
+      position: i + 1,
+      name: s.name,
+      text: s.text,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'トップ', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: '料金の確認手順', item: new URL('/guide/', Astro.site).href },
+    ],
+  },
+];
+---
+
+<BaseLayout title="料金の確認手順" description="プロパンガス（LPガス）料金の見直しを、検針票の分解から年間影響額の判断まで5ステップで進める台帳ページ。" jsonLd={jsonLd}>
+  <nav class="breadcrumb" aria-label="パンくず">
+    <a href="/">トップ</a> ＞ <span>料金の確認手順</span>
+  </nav>
+  <h1>料金の確認手順｜5ステップの台帳</h1>
+  <p>
+    プロパンガス料金の見直しは、順番が大切です。いきなり事業者変更の見積りを取るのではなく、
+    検針票の分解→単価の計算→公表料金との比較→契約形態の確認→年間影響額での判断、という順に進めると、
+    途中で精算費用などの想定外に止まることが少なくなります。用意するものは、検針票（できれば数か月分）と契約時の料金表、電卓だけです。
+  </p>
+
+  {
+    steps.map((s) => (
+      <section>
+        <h2>{s.name}</h2>
+        <p>{s.text}</p>
+        <p>
+          詳しくは <a href={s.link}>{s.linkLabel}</a> へ。
+        </p>
+      </section>
+    ))
+  }
+
+  <h2>台帳として残す</h2>
+  <p>
+    確認した数字（基本料金・従量単価・設備料金・確認日）は、メモとして残しておくことをおすすめします。
+    値上げ通知が来たときや、帰省時に実家の料金を見るときに、前回の台帳と比べるだけで変化が分かります。
+    値上げ通知への対応は<a href="/articles/neage-tsuchi/">値上げ通知が来たときに確認すること</a>、
+    実家の確認は<a href="/articles/jikka-checklist/">実家のガス代チェックリスト</a>にまとめています。
+  </p>
+</BaseLayout>

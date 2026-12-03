@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  // Per-page social image path (defaults to the site-wide OGP image).
+  ogImage?: string;
+  // Structured data objects (JSON-LD). Each entry is rendered as its own
+  // <script type="application/ld+json"> tag in <head>.
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, ogImage, jsonLd = [] } = Astro.props;
+const siteName = 'プロパンガス料金の見直し台帳';
+const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage ?? '/og-default.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- GA4: set measurement ID after deployment -->
+    {
+      jsonLd.map((data) => (
+        <script type="application/ld+json" set:html={JSON.stringify(data)} />
+      ))
+    }
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="inner">
+        <a class="site-name" href="/"><img src="/favicon.svg" alt="" width="32" height="32" />{siteName}</a>
+        <span class="site-tagline">検針票の読み方と、プロパンガス料金の確認手順を台帳にまとめるサイト</span>
+        <nav class="site-nav">
+          <a href="/guide/">料金の確認手順</a>
+          <a href="/articles/">記事一覧</a>
+        </nav>
+      </div>
+    </header>
+    <main class="site-main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="inner">
+        <p>
+          本サイトの情報は、公的機関等の公開情報と各記事に示した出典に基づきます。料金の目安は出典つきでのみ示し、断定しません。プロパンガス（LPガス）料金は販売事業者が決める自由料金で、地域・事業者・契約内容で異なります。ご自宅の料金の確定情報は、必ず契約中の販売事業者の料金表・検針票で確認してください。広告（アフィリエイトリンク）を含むページにはPR表記を付けます。体験談は掲載しません。
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

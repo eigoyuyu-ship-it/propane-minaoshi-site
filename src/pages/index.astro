@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'プロパンガス料金の見直し台帳',
+    url: new URL('/', Astro.site).href,
+    inLanguage: 'ja',
+    description:
+      'プロパンガス（LPガス）料金の見直しを、検針票の読み方・三部料金制・公表料金との比べ方・事業者変更の手順として台帳形式で整理するサイト。料金の金額は出典つきでのみ示し、計算例は想定例と明記する。',
+  },
+];
+---
+
+<BaseLayout title="プロパンガス料金の見直し台帳" jsonLd={jsonLd}>
+  <h1>プロパンガス料金の見直し台帳｜検針票の読み方と料金の確認手順</h1>
+  <p>
+    プロパンガス料金の見直し台帳は、プロパンガス（LPガス）の料金を「検針票の読み方」から積み上げて確認していくためのサイトです。
+    LPガスは販売事業者が料金を決める自由料金で、同じ地域でも事業者ごとに料金が異なります。
+    だからこそ、合計額の印象ではなく、基本料金・従量料金・設備料金の3つに分解した「台帳」で比べることが必要です。
+  </p>
+  <p>
+    このサイトでは、金額の目安は公的機関等の出典つきでのみ扱い、計算の練習には「想定例」と明記した仮の数字を使います。
+    2025年4月2日に施行された三部料金制（請求時に3区分と算定根拠を示す仕組み）を前提に、自分の検針票でそのまま確かめられる手順を記事にしています。
+  </p>
+
+  <h2>まず「料金の確認手順」から</h2>
+  <p>
+    見直しの全体像は5つのステップです。検針票を用意して、順番に進めてください。
+  </p>
+  <p><a class="cta-button" href="/guide/">料金の確認手順（5ステップ）を見る</a></p>
+
+  <h2>5つの柱</h2>
+  <ul>
+    <li><strong>検針票の読み方</strong>：検針票を基本料金・従量料金・設備料金に分解する読み方と、石油情報センターの公表料金との比べ方</li>
+    <li><strong>料金の仕組み</strong>：自由料金であることの意味と、都市ガスとの総額比較の計算方法</li>
+    <li><strong>契約の確認</strong>：無償貸与契約・貸付配管の確認手順と、持ち家と賃貸で違う見直しの範囲</li>
+    <li><strong>見直しの手順</strong>：適正価格の目安の計算、値上げ通知への対応、ガス会社を変える手順</li>
+    <li><strong>実家の確認</strong>：帰省時に短時間で確認できる、実家のガス代チェックリスト</li>
+  </ul>
+
+  <h2>料金は3つの足し算でできている</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>区分</th>
+          <th>意味</th>
+          <th>まず読む記事</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>基本料金</th>
+          <td>使用量にかかわらず毎月かかる固定費</td>
+          <td><a href="/articles/kenshinhyo-yomikata/">検針票の読み方</a></td>
+        </tr>
+        <tr>
+          <th>従量料金</th>
+          <td>使った量（m3）に応じた費用。従量単価×使用量</td>
+          <td><a href="/articles/tekisei-kakaku-keisan/">適正価格の目安を自分で計算する手順</a></td>
+        </tr>
+        <tr>
+          <th>設備料金</th>
+          <td>給湯器・配管など設備の貸与等にかかる費用。ない場合は「0円／該当なし」表示</td>
+          <td><a href="/articles/musho-taio-keiyaku/">無償貸与契約とは何か</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>新しい記事</h2>
+  {
+    articles.length === 0 ? (
+      <p>記事は準備中です。</p>
+    ) : (
+      <ul class="card-list">
+        {articles.map((a) => (
+          <li class="card">
+            <span class="pillar-badge">{a.data.pillar}</span>
+            <a href={`/articles/${a.id}/`}>{a.data.title}</a>
+            <p>{a.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>
