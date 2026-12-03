@@ -71,7 +71,7 @@
 
 ## 残ステップ（メイン側）
 
-1. GitHubリポジトリ作成（候補名 propane-minaoshi-site）とpush
+1. ~~GitHubリポジトリ作成とpush~~ → 完了（2026-12-04、eigoyuyu-ship-it/propane-minaoshi-site、初期コミット 6a73270 を push 済み）
 2. Cloudflare Pagesプロジェクト作成（プロジェクト名 propane-minaoshi、デバイスブラウザのサインイン済みセッションで実施。手順は docs/CLOUDFLARE_SETUP.md）。実際のURLが仮URLと異なる場合は astro.config.mjs の site と robots.txt・llms.txt のURLを差し替えて再push
 3. GSC（Search Console）／Bing Webmaster Tools 登録とサイトマップ送信
 4. GA4プロパティ作成と測定ID設定（BaseLayout.astro のプレースホルダ箇所）
