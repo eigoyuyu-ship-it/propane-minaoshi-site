@@ -28,6 +28,7 @@
 ## 記事
 
 - [プロパンガスの検針票の読み方｜基本料金・従量料金・設備料金に分解する](https://propane-minaoshi.pages.dev/articles/kenshinhyo-yomikata/): 三部料金制を踏まえた検針票の読み方と、従量単価の出し方（想定例で検算）
+- [プロパンガスの請求額が急に上がった月に確認する順番｜使用量・従量単価・設備料金の切り分け](https://propane-minaoshi.pages.dev/articles/seikyugaku-kyuzo-check/): 先月と今月の検針票を並べ、使用量・従量単価（従量料金÷使用量）・基本料金・設備料金のどれが動いたかを切り分ける手順。三部料金制の算定根拠の確認と、石油情報センターの公表料金（最新公表月2026年10月）との比べ方（2026年12月13日確認）
 - [プロパンガス料金の決まり方｜自由料金だから事業者ごとに違う](https://propane-minaoshi.pages.dev/articles/ryokin-kimarukata/): 自由料金の仕組みと、透明化のための制度（三部料金制・設備費用の計上禁止・料金情報の提供）
 - [無償貸与契約とは何か｜自宅が該当するかの確認手順](https://propane-minaoshi.pages.dev/articles/musho-taio-keiyaku/): 無償貸与と貸付配管の仕組み、契約書・設備料金・所有者で確かめる手順
 - [地域別の公表料金の調べ方と、自分の料金との比べ方](https://propane-minaoshi.pages.dev/articles/chiiki-kokai-ryokin/): 石油情報センターの一般小売価格を物差しにする手順。金額は引用せず最新公表値の確認を案内
